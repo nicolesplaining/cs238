@@ -1,0 +1,478 @@
+[
+  {
+    "time_step": 25,
+    "elapsed": 1,
+    "soc": 0.545,
+    "voltages": [
+      1.0,
+      0.9944533693193102,
+      0.9958703324039703,
+      0.9938396305365326,
+      1.0042894351103309,
+      0.9916280897968316
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.041628089796831635,
+    "requested_charge_mw": 20.0,
+    "actual_charge_mw": 20.0,
+    "cost": 10.0,
+    "disturbance": 7,
+    "residual": [
+      0.18,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 26,
+    "elapsed": 2,
+    "soc": 0.5900000000000001,
+    "voltages": [
+      1.0,
+      0.9915296915739354,
+      0.9897055350015292,
+      0.990686645199752,
+      0.9964266554344937,
+      0.9841922225664472
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.03419222256644727,
+    "requested_charge_mw": 20.0,
+    "actual_charge_mw": 20.0,
+    "cost": 57.955212816397925,
+    "disturbance": 7,
+    "residual": [
+      0.32399999999999995,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 27,
+    "elapsed": 3,
+    "soc": 0.6154741942882539,
+    "voltages": [
+      1.0,
+      0.988885373148057,
+      0.9862583162631384,
+      0.9877803128584824,
+      0.9912176870091434,
+      0.9807780627929175
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.030778062792917504,
+    "requested_charge_mw": 11.321864128112793,
+    "actual_charge_mw": 11.321864128112793,
+    "cost": 75.97408391019795,
+    "disturbance": 7,
+    "residual": [
+      0.4392,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 28,
+    "elapsed": 4,
+    "soc": 0.6140342647623686,
+    "voltages": [
+      1.0,
+      0.9862277998849558,
+      0.9836061231982212,
+      0.9848388657427446,
+      0.986768247004295,
+      0.9785756509166028
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.028575650916602857,
+    "requested_charge_mw": -0.5183746293187141,
+    "actual_charge_mw": -0.5183746293187141,
+    "cost": 66.15727397334634,
+    "disturbance": 7,
+    "residual": [
+      0.53136,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 29,
+    "elapsed": 5,
+    "soc": 0.5830269881213705,
+    "voltages": [
+      1.0,
+      0.9831506878713369,
+      0.9800336747802652,
+      0.981463196345353,
+      0.9813754502084044,
+      0.975161863936274
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.025161863936274065,
+    "requested_charge_mw": -11.162619590759277,
+    "actual_charge_mw": -11.162619590759277,
+    "cost": 82.57289081095215,
+    "disturbance": 7,
+    "residual": [
+      0.6050880000000001,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 30,
+    "elapsed": 6,
+    "soc": 0.527471432565815,
+    "voltages": [
+      1.0,
+      0.9802501861748963,
+      0.9764196377236064,
+      0.978255865224207,
+      0.9759170877589465,
+      0.9716746939174152
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.021674693917415278,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -20.0,
+    "cost": 106.29730474549243,
+    "disturbance": 7,
+    "residual": [
+      0.6640704000000001,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 31,
+    "elapsed": 7,
+    "soc": 0.4719158770102594,
+    "voltages": [
+      1.0,
+      0.9786898067076618,
+      0.9731372048345385,
+      0.9763870225385207,
+      0.9707687791847024,
+      0.9683758595843315
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.018375859584331522,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -20.0,
+    "cost": 165.18467520038982,
+    "disturbance": 7,
+    "residual": [
+      0.7112563200000002,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 32,
+    "elapsed": 8,
+    "soc": 0.4163603214547038,
+    "voltages": [
+      1.0,
+      0.9769096644127085,
+      0.9696148880451457,
+      0.9742965943112059,
+      0.9653591881141385,
+      0.964836007565633
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.01483600756563308,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -20.0,
+    "cost": 652.6938848255055,
+    "disturbance": 7,
+    "residual": [
+      0.7490050560000001,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 33,
+    "elapsed": 9,
+    "soc": 0.3608047658991482,
+    "voltages": [
+      1.0,
+      0.9766695764489924,
+      0.9692637991498784,
+      0.9739886068619167,
+      0.9648723163201084,
+      0.9644831637069969
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.014483163706996982,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -20.0,
+    "cost": 666.4796985912883,
+    "disturbance": 7,
+    "residual": [
+      0.7792040448000002,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 34,
+    "elapsed": 10,
+    "soc": 0.30524921034359265,
+    "voltages": [
+      1.0,
+      0.976476552626785,
+      0.9689818708082055,
+      0.9737412239950481,
+      0.9644816346580204,
+      0.964199825170196
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.014199825170196023,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -20.0,
+    "cost": 677.5119677727295,
+    "disturbance": 7,
+    "residual": [
+      0.8033632358400002,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 35,
+    "elapsed": 11,
+    "soc": 0.2496936547880371,
+    "voltages": [
+      1.0,
+      0.9763215215225048,
+      0.9687556493465616,
+      0.9735426802638927,
+      0.9641683288529205,
+      0.9639724715513044
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.013972471551304433,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -20.0,
+    "cost": 686.3401048368789,
+    "disturbance": 7,
+    "residual": [
+      0.8226905886720002,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 36,
+    "elapsed": 12,
+    "soc": 0.19413809923248157,
+    "voltages": [
+      1.0,
+      0.9761971039815478,
+      0.9685742366368768,
+      0.9733834362994567,
+      0.9639171961794385,
+      0.9637901505460571
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.013790150546057145,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -20.0,
+    "cost": 693.4041035292807,
+    "disturbance": 7,
+    "residual": [
+      0.8381524709376003,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 37,
+    "elapsed": 13,
+    "soc": 0.138582543676926,
+    "voltages": [
+      1.0,
+      0.9760973181598634,
+      0.9684288271487062,
+      0.9732557788560801,
+      0.963715977019571,
+      0.9636440127721355
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.01364401277213556,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -20.0,
+    "cost": 699.0562570868494,
+    "disturbance": 7,
+    "residual": [
+      0.8505219767500802,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 38,
+    "elapsed": 14,
+    "soc": 0.08302698812137044,
+    "voltages": [
+      1.0,
+      0.976017328106546,
+      0.9683123204975798,
+      0.9731534847774186,
+      0.9635548010073152,
+      0.9635269224344624
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.013526922434462407,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -20.0,
+    "cost": 703.5785917111543,
+    "disturbance": 7,
+    "residual": [
+      0.8604175814000643,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 39,
+    "elapsed": 15,
+    "soc": 0.027471432565814878,
+    "voltages": [
+      1.0,
+      0.9759532326414413,
+      0.9682190004260359,
+      0.9730715417764058,
+      0.9634257315792248,
+      0.9634331347353665
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.013425731579224887,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -20.0,
+    "cost": 707.1968513761465,
+    "disturbance": 7,
+    "residual": [
+      0.8683340651200515,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 40,
+    "elapsed": 16,
+    "soc": 0.0,
+    "voltages": [
+      1.0,
+      0.9739061719632645,
+      0.9628961305836485,
+      0.971004213310399,
+      0.9580476258022075,
+      0.9563557729606935
+    ],
+    "voltage_failure": false,
+    "failure_mode": null,
+    "solver_failure": false,
+    "severity": 0.0,
+    "distance": 0.006355772960693562,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -9.889715723693357,
+    "cost": 1015.2220323896522,
+    "disturbance": 7,
+    "residual": [
+      0.8746672520960412,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  },
+  {
+    "time_step": 41,
+    "elapsed": 17,
+    "soc": 0.0,
+    "voltages": [
+      1.0,
+      0.9711621436471991,
+      0.9568608979980713,
+      0.9682405533675601,
+      0.9519585403094345,
+      0.9485411517315311
+    ],
+    "voltage_failure": true,
+    "failure_mode": "bus_5_low",
+    "solver_failure": false,
+    "severity": 0.0014588482684688708,
+    "distance": 0.0,
+    "requested_charge_mw": -20.0,
+    "actual_charge_mw": -0.0,
+    "cost": 1319.538914335387,
+    "disturbance": 7,
+    "residual": [
+      0.879733801676833,
+      0.0
+    ],
+    "log_probability": -2.525728644308255,
+    "shield_intervened": false
+  }
+]
