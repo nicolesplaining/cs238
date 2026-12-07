@@ -1,5 +1,0 @@
-method,seed,shielded,budget,exploration,persistent_rollout_probability,transitions,rollouts,censored_rollouts,failed_rollouts,unique_failure_prefixes,solver_failures,reset_power_flows,shield_predictions,total_power_flows,elapsed_seconds,best_log_probability,best_failure_length,best_found_at_transition,first_failure_at_transition,distinct_modes
-mc,8100,False,6000,,,6000,187,1,0,0,0,188,0,6188,16.336740416001703,,,,,0
-mcts,8100,False,6000,0.3,0.25,6000,197,1,23,23,0,198,0,6198,16.884017042000778,-42.93738695324033,17,241,241,1
-mc,8100,True,6000,,,6000,187,1,0,0,0,188,6000,12188,36.2690886249984,,,,,0
-mcts,8100,True,6000,0.3,0.25,6000,197,1,23,23,0,198,6104,12302,36.684609249998175,-42.93738695324033,17,241,241,1

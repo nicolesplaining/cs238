@@ -1,0 +1,18 @@
+{
+  "seed": 27,
+  "requested_steps": 262144,
+  "actual_steps": 262144,
+  "elapsed_seconds": 483.69116966589354,
+  "versions": {
+    "python": "3.10.21",
+    "gym-anm": "2.0.1",
+    "gymnasium": "1.4.0",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.14.1",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "config": "results/final/training/empirical/seed27/config.json",
+  "policy": "PPO MLP [64, 64]",
+  "evaluation": "deterministic mean action; no test-time training"
+}

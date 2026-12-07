@@ -12,7 +12,8 @@ import time
 import numpy as np
 
 from .env import BatteryEnv
-from .policies import ForecastShield
+from .model import make_disturbances
+from .policies import make_shield
 
 
 @dataclass
@@ -54,7 +55,7 @@ def search(config, policy, method="mcts", budget=10000, seed=1000, shielded=Fals
     if not 0 <= persistent_rollout_probability <= 1:
         raise ValueError("Persistent rollout probability must be in [0, 1].")
     env, rng = BatteryEnv(config), np.random.default_rng(seed)
-    shield = ForecastShield() if shielded else None
+    shield = make_shield(shielded)
     root = Node()
     used = failures = completed = censored = solver_failures = 0
     best = None
@@ -135,10 +136,14 @@ def search(config, policy, method="mcts", budget=10000, seed=1000, shielded=Fals
             "interpretation": "Best-found prefix mass conditional on fixed initial state; not total failure probability."}
 
 
-def replay(config, policy, sequence, shielded=False):
+def replay(config, policy, sequence, shielded=False, continue_nominal=False):
+    """Re-run a disturbance sequence. continue_nominal=True extends it with the nominal
+    disturbance to the horizon, so a failure that a shield only delays still counts."""
+    if continue_nominal:
+        sequence = list(sequence)+[make_disturbances(config).nominal]*(config.horizon-len(sequence))
     env = BatteryEnv(config)
     observation, _ = env.reset(seed=0)
-    shield = ForecastShield() if shielded else None
+    shield = make_shield(shielded)
     rows = []
     for a in sequence:
         action, decision = action_for(env, policy, observation, shield)

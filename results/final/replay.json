@@ -1,0 +1,722 @@
+[
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": null,
+  "continued": false,
+  "failure_step": 23,
+  "end_soc": 0.04500000000000001
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": null,
+  "continued": true,
+  "failure_step": 23,
+  "end_soc": 0.04500000000000001
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": "forecast",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.022500000000000006
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": "forecast",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.4275
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": "reserve10",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.12111393228173256
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": "reserve10",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.5261139322817325
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": "reserve20",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.21943510547280312
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": "reserve20",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.6244351054728031
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": "reserve30",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.3177247989177704
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": "reserve30",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.7225985258817674
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": "reserveonly20",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.21943510547280312
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "synthetic_17",
+  "shield": "reserveonly20",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.6244351054728031
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "idle",
+  "shield": null,
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.5
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "idle",
+  "shield": null,
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.5
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "rule",
+  "shield": null,
+  "continued": false,
+  "failure_step": 20,
+  "end_soc": 0.12444444444444404
+ },
+ {
+  "failure_of": "synthetic_17",
+  "log_probability": -43.535668027331006,
+  "controller": "rule",
+  "shield": null,
+  "continued": true,
+  "failure_step": 20,
+  "end_soc": 0.12444444444444404
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": null,
+  "continued": false,
+  "failure_step": 18,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": null,
+  "continued": true,
+  "failure_step": 18,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": "forecast",
+  "continued": false,
+  "failure_step": 18,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": "forecast",
+  "continued": true,
+  "failure_step": 18,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": "reserve10",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.42239237905376487
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": "reserve10",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.6537129239324065
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": "reserve20",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.42239237905376487
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": "reserve20",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.6537129239324065
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": "reserve30",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.42239237905376487
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": "reserve30",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.6981958740949632
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": "reserveonly20",
+  "continued": false,
+  "failure_step": 14,
+  "end_soc": 0.20572571238709794
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "synthetic_27",
+  "shield": "reserveonly20",
+  "continued": true,
+  "failure_step": 14,
+  "end_soc": 0.20572571238709794
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "idle",
+  "shield": null,
+  "continued": false,
+  "failure_step": 12,
+  "end_soc": 0.5
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "idle",
+  "shield": null,
+  "continued": true,
+  "failure_step": 12,
+  "end_soc": 0.5
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "rule",
+  "shield": null,
+  "continued": false,
+  "failure_step": 7,
+  "end_soc": 0.6574999999999998
+ },
+ {
+  "failure_of": "synthetic_27",
+  "log_probability": -39.22479097250908,
+  "controller": "rule",
+  "shield": null,
+  "continued": true,
+  "failure_step": 7,
+  "end_soc": 0.6574999999999998
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": null,
+  "continued": false,
+  "failure_step": 20,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": null,
+  "continued": true,
+  "failure_step": 20,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": "forecast",
+  "continued": false,
+  "failure_step": 20,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": "forecast",
+  "continued": true,
+  "failure_step": 20,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": "reserve10",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.5118997434568078
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": "reserve10",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.8308754756508608
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": "reserve20",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.5118997434568078
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": "reserve20",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.8308754756508608
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": "reserve30",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.5118997434568078
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": "reserve30",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.8308754756508608
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": "reserveonly20",
+  "continued": false,
+  "failure_step": 17,
+  "end_soc": 0.2
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "synthetic_37",
+  "shield": "reserveonly20",
+  "continued": true,
+  "failure_step": 17,
+  "end_soc": 0.2
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "idle",
+  "shield": null,
+  "continued": false,
+  "failure_step": 12,
+  "end_soc": 0.5
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "idle",
+  "shield": null,
+  "continued": true,
+  "failure_step": 12,
+  "end_soc": 0.5
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "rule",
+  "shield": null,
+  "continued": false,
+  "failure_step": 7,
+  "end_soc": 0.6574999999999998
+ },
+ {
+  "failure_of": "synthetic_37",
+  "log_probability": -46.355689802805415,
+  "controller": "rule",
+  "shield": null,
+  "continued": true,
+  "failure_step": 7,
+  "end_soc": 0.6574999999999998
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": null,
+  "continued": false,
+  "failure_step": 17,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": null,
+  "continued": true,
+  "failure_step": 17,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": "forecast",
+  "continued": false,
+  "failure_step": 17,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": "forecast",
+  "continued": true,
+  "failure_step": 17,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": "reserve10",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.38225459031760683
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": "reserve10",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.55830512036052
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": "reserve20",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.38225459031760683
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": "reserve20",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.5592848654091358
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": "reserve30",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.38225459031760683
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": "reserve30",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.6512656599283219
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": "reserveonly20",
+  "continued": false,
+  "failure_step": 14,
+  "end_soc": 0.2
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "synthetic_47",
+  "shield": "reserveonly20",
+  "continued": true,
+  "failure_step": 14,
+  "end_soc": 0.2
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "idle",
+  "shield": null,
+  "continued": false,
+  "failure_step": 11,
+  "end_soc": 0.5
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "idle",
+  "shield": null,
+  "continued": true,
+  "failure_step": 11,
+  "end_soc": 0.5
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "rule",
+  "shield": null,
+  "continued": false,
+  "failure_step": 7,
+  "end_soc": 0.6574999999999998
+ },
+ {
+  "failure_of": "synthetic_47",
+  "log_probability": -40.85794541156049,
+  "controller": "rule",
+  "shield": null,
+  "continued": true,
+  "failure_step": 7,
+  "end_soc": 0.6574999999999998
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": null,
+  "continued": false,
+  "failure_step": 16,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": null,
+  "continued": true,
+  "failure_step": 16,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": "forecast",
+  "continued": false,
+  "failure_step": 16,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": "forecast",
+  "continued": true,
+  "failure_step": 16,
+  "end_soc": 0.0
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": "reserve10",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.3465458621581396
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": "reserve10",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.44697795897722237
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": "reserve20",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.3465458621581396
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": "reserve20",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.5455102697014809
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": "reserve30",
+  "continued": false,
+  "failure_step": null,
+  "end_soc": 0.3465458621581396
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": "reserve30",
+  "continued": true,
+  "failure_step": null,
+  "end_soc": 0.6458842071890831
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": "reserveonly20",
+  "continued": false,
+  "failure_step": 13,
+  "end_soc": 0.20000000000000004
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "synthetic_7",
+  "shield": "reserveonly20",
+  "continued": true,
+  "failure_step": 13,
+  "end_soc": 0.20000000000000004
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "idle",
+  "shield": null,
+  "continued": false,
+  "failure_step": 12,
+  "end_soc": 0.5
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "idle",
+  "shield": null,
+  "continued": true,
+  "failure_step": 12,
+  "end_soc": 0.5
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "rule",
+  "shield": null,
+  "continued": false,
+  "failure_step": 7,
+  "end_soc": 0.6574999999999998
+ },
+ {
+  "failure_of": "synthetic_7",
+  "log_probability": -36.25277522557241,
+  "controller": "rule",
+  "shield": null,
+  "continued": true,
+  "failure_step": 7,
+  "end_soc": 0.6574999999999998
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "written_before_full_run": "2026-12-06",
+  "policies": "PPO, 5 seeds (7,17,27,37,47) x {synthetic, empirical}; 262,144 steps; stored energy credited at $40/MWh at episode end; final checkpoint only.",
+  "search": "06:00-14:00 window, 50% SoC, budget 30,000 transitions (6,000 read from the same run), search seeds 8100-8104, persistent rollout probability 0.25; each PPO under its training regime; idle and rule under both.",
+  "shield": "Shield-RK with reserve 10/20/30%; reserve-only ablation at 20%; margin 0.005 p.u.; MC and MCTS at 20%, MCTS at 10/30% and reserve-only.",
+  "other": "24-hour episodes at 15/50/75% SoC (MC and MCTS); MCTS without persistent rollouts; replays of each policy's best window failure with every shield, continued with the nominal disturbance to 14:00.",
+  "cost": "All complete 2019 days, 06:00-14:00, 50% SoC, measured national residuals; 200 sampled windows per controller under its regime.",
+  "success_criteria": {
+    "1_ast_vs_mc": "MCTS finds a failure in more runs than MC, or finds more likely failures, at equal budget (6k and 30k).",
+    "2_shield": "Against the shielded policy, fewer runs with a failure or a lower best log-probability than against the unshielded policy, at equal budget. Every shield variant is reported; if none is found, report 'none found at 30k'."
+  },
+  "small_test_observed": "One policy per regime, 2 search seeds: MCTS 2/2 vs MC 0/2 (synthetic); reserve 10% no failure at 30k, 20% best log p -104 vs -37 unshielded; no failures under national noise; no failures without persistent rollouts."
+}

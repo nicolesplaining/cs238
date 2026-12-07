@@ -9,7 +9,7 @@ from grid_ast.env import BatteryEnv
 from grid_ast.search import search
 from grid_ast.calibrate import fit_model
 from grid_ast.policies import policy_observation
-from grid_ast.historical import seed_day_summary, historical_days
+from grid_ast.historical import historical_days
 
 
 def example_model():
@@ -127,17 +127,6 @@ def test_evaluation_cutoff_does_not_change_policy_timebase():
     assert obs[16]==pytest.approx(8/32)
     assert converted[16]==pytest.approx(8/96)
     np.testing.assert_array_equal(converted[:16],obs[:16])
-
-
-def test_seed_uncertainty_is_not_flattened_into_independent_episodes():
-    dates=np.arange('2019-01-01','2019-01-31',dtype='datetime64[D]')
-    costs=np.array([[10.]*30,[30.]*30])
-    summary=seed_day_summary(costs,np.zeros_like(costs),dates,draws=500)
-    assert summary['mean_cost']==20
-    assert summary['cost_seed_std']==pytest.approx(np.sqrt(200))
-    assert summary['cost_seed_day_block_bootstrap95']==[10,30]
-    assert summary['failure_seed_day_block_bootstrap95']==[0,0]
-    assert 'not a zero-risk guarantee' in summary['zero_failures_caution']
 
 
 def test_historical_loader_rejects_gaps_and_incomplete_days(tmp_path):

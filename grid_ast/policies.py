@@ -1,4 +1,4 @@
-"""Frozen controllers and a forecast-only action-scaling shield."""
+"""Frozen controllers and the safety shields (forecast-only and reserve with rationed release)."""
 
 from dataclasses import dataclass
 import json
@@ -20,12 +20,9 @@ class RulePolicy:
 
 
 class PPOPolicy:
-    """Load a frozen policy; v2 uses preserve_training_timebase=True.
-
-    The default retains the v1 results' behavior for exact historical replay.
-    New shorter-window evaluations should keep the training observation clock.
-    """
-    def __init__(self, path, preserve_training_timebase=False):
+    """A frozen PPO policy. Its elapsed-time feature keeps the training clock (96-step
+    episodes) when it is run on shorter windows."""
+    def __init__(self, path):
         import torch
         from stable_baselines3 import PPO
         torch.set_num_threads(1)
@@ -33,7 +30,7 @@ class PPOPolicy:
         config_path = Path(path).parent/"config.json"
         config = json.loads(config_path.read_text()) if config_path.exists() else {}
         self.empirical_observation = config.get("disturbance_model") is not None
-        self.training_horizon = int(config.get("horizon", 96)) if preserve_training_timebase else None
+        self.training_horizon = int(config.get("horizon", 96))
 
     def act(self, env, observation):
         observation = policy_observation(env, observation, self.empirical_observation, self.training_horizon)
@@ -44,8 +41,8 @@ class PPOPolicy:
 def policy_observation(env, observation, empirical_training, training_horizon=None):
     """Keep the solar residual feature's units consistent across noise regimes.
 
-    Legacy policies were trained with solar error / forecast; empirical policies
-    use error / installed capacity. The measured physical features are unchanged.
+    Synthetic-error policies were trained with solar error / forecast; empirical
+    policies use error / installed capacity. The measured physical features are unchanged.
     Conversion sets this feature to zero when the PV forecast is zero.
     """
     empirical_environment = env.config.disturbance_model is not None
@@ -101,11 +98,63 @@ class ForecastShield:
         return ShieldDecision(best, proposed, abs(best-proposed)>1e-9, False, calls)
 
 
-def load_policy(name, model=None, preserve_training_timebase=False):
-    if name == "idle":
-        return IdlePolicy()
-    if name == "rule":
-        return RulePolicy()
-    if name == "ppo" and model:
-        return PPOPolicy(model, preserve_training_timebase=preserve_training_timebase)
-    raise ValueError("Use idle, rule, or ppo with a model path.")
+class ReserveShield:
+    """Shield-RK from NEXT_STEPS 1c: reserve plus rationed release.
+
+    While the idle forecast is safe, the controller acts freely except that it may not
+    discharge below `reserve` (fraction of capacity), and its action is scaled toward
+    zero if the action itself is forecast unsafe. When even idling is forecast unsafe,
+    the battery is load-bearing: the shield replaces the action with the smallest
+    discharge (or charge, for overvoltage) whose forecast is safe, which may use the
+    reserve. Rationing saves energy for a long surge instead of spending it at full power.
+    ration=False keeps only the reserve (Shield-R, an ablation).
+    Like ForecastShield it only uses the one-step forecast, never the next innovation.
+    """
+
+    levels = np.linspace(.05, 1, 20)
+
+    def __init__(self, reserve=.2, ration=True):
+        self.reserve, self.ration = reserve, ration
+
+    def choose(self, env, proposed):
+        proposed = float(np.clip(proposed, -1, 1))
+        c, calls = env.config, 0
+
+        def check(action):
+            """(safe, too low) for the one-step voltage forecast under `action`."""
+            nonlocal calls
+            calls += 1
+            v, ok = env.forecast_voltage(action)
+            low = not ok or np.min(v) < c.v_min+c.shield_margin
+            return ok and not low and np.max(v) <= c.v_max-c.shield_margin, low
+
+        def decide(action, safe=True):
+            return ShieldDecision(action, proposed, abs(action-proposed) > 1e-9, safe, calls)
+
+        d = env.sim.devices[6]
+        room = d.eff*max(env.soc-self.reserve, 0)/env.sim.delta_t*env.sim.baseMVA/c.battery_mw
+        action = max(proposed, -min(1., room))          # keep the reserve
+        idle_safe, low = check(0.)
+        if idle_safe or not self.ration:
+            for scaled in (action, action/2, 0.):           # scale an unsafe action toward zero
+                if scaled == 0. or check(scaled)[0]:
+                    return decide(scaled)
+        direction = -1. if low else 1.                      # load-bearing: smallest safe correction
+        for level in self.levels:
+            if check(direction*level)[0]:
+                return decide(direction*level)
+        return decide(direction, False)
+
+
+def make_shield(name):
+    """False/None, True or 'forecast' (milestone shield), 'reserve<percent>' (Shield-RK)
+    or 'reserveonly<percent>' (reserve without rationed release)."""
+    if not name:
+        return None
+    if name is True or name == "forecast":
+        return ForecastShield()
+    if name.startswith("reserveonly"):
+        return ReserveShield(int(name[len("reserveonly"):])/100, ration=False)
+    if name.startswith("reserve"):
+        return ReserveShield(int(name[len("reserve"):])/100)
+    raise ValueError("Unknown shield.")

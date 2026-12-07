@@ -1,11 +1,9 @@
 """Independent nominal Monte Carlo, paired across policies by innovation seed."""
 
-import csv
 import math
-from pathlib import Path
 import numpy as np
 from .env import BatteryEnv
-from .policies import ForecastShield
+from .policies import make_shield
 from .search import action_for
 
 
@@ -22,7 +20,7 @@ def evaluate(config, policy, episodes=200, seed=20000, shielded=False):
     if episodes < 1 or config.random_start:
         raise ValueError("Use positive episodes and a fixed initial state for paired evaluation.")
     env = BatteryEnv(config)
-    shield = ForecastShield() if shielded else None
+    shield = make_shield(shielded)
     rows = []
     for episode in range(episodes):
         obs, _ = env.reset(seed=seed+episode)
@@ -63,29 +61,3 @@ def evaluate(config, policy, episodes=200, seed=20000, shielded=False):
             "violation_step_rate": sum(r["violation_steps"] for r in rows)/sum(r["steps"] for r in rows),
             "shield_intervention_rate": sum(r["shield_interventions"] for r in rows)/sum(r["steps"] for r in rows),
             "rows": rows}
-
-
-def paired_difference(unshielded, shielded, seed=2026):
-    a, b = unshielded["rows"], shielded["rows"]
-    if [r["seed"] for r in a] != [r["seed"] for r in b]:
-        raise ValueError("Paired comparison requires identical episode seeds.")
-    delta = np.array([y["voltage_failure"]-x["voltage_failure"] for x,y in zip(a,b)])
-    rng = np.random.default_rng(seed)
-    boot = delta[rng.integers(len(delta), size=(10000, len(delta)))].mean(axis=1)
-    return {"shield_minus_unshielded_failure_rate": float(delta.mean()),
-            "paired_bootstrap95": np.quantile(boot, [.025, .975]).tolist(),
-            "prevented_in_sample": int(sum(delta == -1)), "introduced_in_sample": int(sum(delta == 1)),
-            "mean_cost_difference": float(np.mean([y["cost"]-x["cost"] for x,y in zip(a,b)])),
-            "bootstrap_seed": seed,
-            "caution": "Interval covers sampled disturbances for one frozen policy, not policy-training variation; degenerates if no discordant pairs."}
-
-
-def write_csv(path, rows):
-    if not rows:
-        return
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)

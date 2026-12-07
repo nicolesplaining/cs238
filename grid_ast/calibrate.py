@@ -155,7 +155,7 @@ def main():
     parser.add_argument("--source",default="../data/time_series_15min_singleindex.csv")
     parser.add_argument("--cache",default="../data/opsd_residuals.npz")
     parser.add_argument("--config",default="configs/empirical_opsd.json")
-    parser.add_argument("--report",default="results/v2/calibration.json")
+    parser.add_argument("--report",default="data/calibration.json")
     args=parser.parse_args()
     result=calibrate(args.source,args.cache,args.config,args.report)
     print(json.dumps({k:v for k,v in result.items() if k!="transition_counts"},indent=2))

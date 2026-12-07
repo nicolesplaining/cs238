@@ -29,6 +29,7 @@ class Config:
     shield_margin: float = 0.005
     voltage_penalty: float = 3000.0
     throughput_price: float = 2.0
+    stored_energy_price: float = 0.0  # $/MWh credit for the change in stored energy at episode end
     random_start: bool = False
     backend: str = "restricted"
     disturbance_model: dict | None = None

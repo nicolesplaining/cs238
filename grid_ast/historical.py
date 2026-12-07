@@ -6,7 +6,7 @@ These are not reconstructed measurements of the German grid or a real feeder.
 
 import numpy as np
 from .env import BatteryEnv
-from .policies import ForecastShield
+from .policies import make_shield
 from .search import action_for
 
 
@@ -33,7 +33,7 @@ def evaluate_history(config, policy, days, shielded=False):
     if config.start_step+config.horizon >= 96:
         raise ValueError("Replay window must fit within one measured day, including the initial state.")
     env=BatteryEnv(config)
-    shield=ForecastShield() if shielded else None
+    shield=make_shield(shielded)
     rows=[]
     for episode,day in enumerate(days):
         obs,initial=env.reset(seed=0,options={"initial_residual":day["residuals"][config.start_step],"allow_initial_failure":True})
@@ -63,43 +63,3 @@ def evaluate_history(config, policy, days, shielded=False):
             "mean_cost":float(np.mean([r["cost"] for r in rows])),
             "solver_failures":sum(r["solver_failure"] for r in rows),"rows":rows,
             "interpretation":"Unquantized 2019 national forecast-error traces transferred to ANM6 forecasts. Days are consecutive and not statistically independent."}
-
-
-def seed_day_summary(costs, failures, dates, bootstrap_seed=20261116, draws=3000, block_days=7):
-    """Resample policies and week-long blocks of days, not flattened episodes.
-
-    Policies are training-seed replicates. A shared day-block draw is used for
-    every policy, preserving paired weather and within-week temporal dependence.
-    Blocks stop at missing-calendar-date gaps. Intervals are exploratory with
-    only five policy seeds and cannot account for the feeder-transfer error.
-    """
-    costs,failures=np.asarray(costs,float),np.asarray(failures,float)
-    if costs.ndim!=2 or costs.shape!=failures.shape or costs.shape[1]!=len(dates):
-        raise ValueError("Expected seed-by-day cost and failure matrices with matching dates.")
-    nseeds,ndays=costs.shape
-    dates=np.array(dates,dtype="datetime64[D]")
-    blocks=[]
-    for start in range(ndays):
-        block=[start]
-        for j in range(start+1,min(start+block_days,ndays)):
-            if dates[j]-dates[j-1]!=np.timedelta64(1,'D'): break
-            block.append(j)
-        blocks.append(np.array(block))
-    rng=np.random.default_rng(bootstrap_seed)
-    samples=np.zeros((draws,2))
-    for b in range(draws):
-        policy_ids=rng.integers(nseeds,size=nseeds)
-        selected=[]
-        while len(selected)<ndays:
-            selected.extend(blocks[int(rng.integers(ndays))])
-        indices=np.array(selected[:ndays])
-        samples[b]=[costs[np.ix_(policy_ids,indices)].mean(),failures[np.ix_(policy_ids,indices)].mean()]
-    per_seed_cost=costs.mean(axis=1);per_seed_failure=failures.mean(axis=1)
-    return {"policy_seeds":nseeds,"days":ndays,"mean_cost":float(costs.mean()),
-            "cost_seed_std":float(per_seed_cost.std(ddof=1)) if nseeds>1 else None,
-            "failure_rate":float(failures.mean()),"failure_rate_seed_range":[float(per_seed_failure.min()),float(per_seed_failure.max())],
-            "per_seed_mean_cost":per_seed_cost.tolist(),"per_seed_failure_rate":per_seed_failure.tolist(),
-            "cost_seed_day_block_bootstrap95":np.quantile(samples[:,0],[.025,.975]).tolist(),
-            "failure_seed_day_block_bootstrap95":np.quantile(samples[:,1],[.025,.975]).tolist(),
-            "bootstrap_seed":bootstrap_seed,"bootstrap_draws":draws,"block_days":block_days,
-            "zero_failures_caution":"All-zero failures yield a degenerate bootstrap interval, not a zero-risk guarantee."}

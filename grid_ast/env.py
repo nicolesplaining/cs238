@@ -66,6 +66,7 @@ class BatteryEnv(gym.Env):
         self.done = False
         self.power_flow_calls = 0
         self.sim.devices[6].soc = initial_soc  # base is 100 MVA; capacity is 100 MWh.
+        self.initial_soc = initial_soc
         _, _, _, _, converged = self._transition(self.sim, self.time_step, self.residual, 0)
         if not converged:
             raise RuntimeError("Initial AC solve did not converge.")
@@ -139,6 +140,10 @@ class BatteryEnv(gym.Env):
         cost = .25*(tariff(self.time_step)*imported + self.config.throughput_price*abs(actual_charge))
         # Cost / 1000 puts the economic and voltage penalties on readable scales.
         reward = -cost/1000 - self.config.voltage_penalty*(info["severity"] or 0)
+        if self.elapsed >= self.config.horizon:
+            # Energy left in the battery is worth what it costs to buy back off-peak, so the
+            # controller cannot profit by emptying the battery.
+            reward += self.config.stored_energy_price*100*(self.soc-self.initial_soc)/1000
         if info["solver_failure"]:
             reward = -100.0
         terminated = info["solver_failure"]
