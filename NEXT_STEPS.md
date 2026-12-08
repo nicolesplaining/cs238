@@ -19,7 +19,8 @@ A living plan. Tick boxes as work lands, add a line to the **Log** at the bottom
 | Actual course deadline | _fill in_ |
 | Tests | 30 passing at `06da654`. Also 30 passing on 2026-12-04 in a local `.venv` (Python 3.12, from `requirements-lock.txt`) |
 | Tier 1a | **Done 2026-12-04.** The current shield has no effect |
-| Tier 1b | Not started. Expanded spec below |
+| Tier 1b | **Rerun 2026-12-07 on `znk-project`'s final policies, not committed.** Keeps only what `scripts/final.py` doesn't show: why failures happen (energy), why a larger reserve hurts, the 5 mV margin, hindsight bounds, surge-continued replays, and a no-reserve shield (0/25 MCTS failures at 30k, no extra cost). See "1b on the final policies" |
+| Tiers 1c–1e | **Done by Zeyneb on `origin/znk-project` (`8f2197d`, 2026-12-06):** Shield-RK, retrained PPO, 6k/30k searches with 5 seeds, replays, cost, 30k national data. Results in `results/final/` |
 
 Because the dated milestones have slipped, this plan is ordered by **priority tier** rather than by date. Do Tier 1 completely before starting Tier 2.
 
@@ -31,6 +32,7 @@ Because the dated milestones have slipped, this plan is ordered by **priority ti
 |---|---|---|
 | AST finds failures more efficiently than MC | **[measured]** Synthetic errors: MCTS found failures for 5/5 policies, MC for 0/5, at 6k steps (v1 and v2; matched again in 1a). | Covers only the synthetic model. The national-data model found nothing at 6k. |
 | **The shield measurably reduces the likelihood of the most likely failure** | **[measured]** Not shown. The current shield gives identical results to no shield: same failures, same MCTS numbers, 0 interventions. | **Biggest open piece and the TA's top priority.** Needs a redesigned shield (1b → 1c → 1d). |
+| How the learned controller fails vs baselines (proposal §1) | **[measured, 1b]** Best log p: rule −15.6, idle −22.7, PPO −42.9 to −53.0. All failures are bus 5 low under a load surge, limited by energy, not power. | Done for synthetic errors. |
 | Metrics: failures per budget, best log-likelihood, distinct failure modes, change with shield | **[measured]** The first three are recorded for unshielded PPO. | "Change with shield" is missing. Distinct failure modes so far: 1 (bus 5 low under a load surge). |
 
 ### What the failures actually are (after 1a)
@@ -188,14 +190,152 @@ Rationing candidates use the discharge grid {0, −0.05, −0.10, …, −1.0} �
   - For O1: a small heatmap of surviving (P, k) pairs for seed 17.
 
 #### Done when
-- [ ] Code and tests merged; `python -m pytest -q` passes.
-- [ ] `summary.csv` covers 5 seeds × 2 extensions × 2 targets × all controllers.
-- [ ] G1–G5 each answered in a short results block below, with **[measured]** labels.
-- [ ] The 1c design choice is recorded (which of K1, K2, P+K1 or P+R+K1 to build, and which target), using the decision table above.
-- [ ] The hypothesis above is marked confirmed or refuted. Don't rewrite it after the fact.
+- [x] Code and tests written (`grid_ast/preventability.py`, `tests/test_preventability.py`, `scripts/preventability.py`); `python -m pytest -q` gives 39 passed. Not committed yet.
+- [x] `summary.csv` covers 5 seeds × 2 extensions × 2 targets × all controllers (190 rows), plus 1,210 O1 schedule runs.
+- [x] G1–G5 answered below.
+- [x] 1c design choice recorded.
+- [x] Hypothesis marked below.
 
-#### 1b results
-_(fill in)_
+#### 1b on the final policies (2026-12-07)
+`znk-project` retrained PPO (stored energy credited at $40/MWh, 262k steps) and deleted `results/v2`, so 1b was cut down and rerun on the five final synthetic-trained policies. Each policy's failure is its most likely unshielded MCTS window failure from `results/final/search.jsonl`, the same selection as `final.py`'s replays.
+
+**Dropped as redundant with `results/final`:** the attribution search (her MC/MCTS table has idle, rule and PPO at 30k with 5 seeds), the rule baseline, the pessimistic forecast (K2), and my own rationing classes (replaced by her `ReserveShield` through `make_shield`).
+
+**Code:** `grid_ast/preventability.py`, `scripts/preventability.py` (`python -m scripts.preventability`), `tests/test_preventability.py` (8 tests; 40 total pass). **Outputs:** `results/preventability/` (`summary.csv`, `o1_grid.csv`, `search_reserve0.jsonl`, `traces/`, a trajectory plot and an O1 heatmap per policy). Replays take about 3.5 min; the 25 searches about 25 min on 8 workers.
+
+**Replays [measured].** Columns are the policies `synthetic_17, 27, 37, 47, 7`. Margin is `shield_margin` (her default is 0.005). Outcomes are identical under E-surge and E-calm; the end charge shown is under E-surge.
+
+| Controller | Margin | 17 | 27 | 37 | 47 | 7 | End SoC | Lowest V |
+|---|---|---|---|---|---|---|---|---|
+| PPO | — | f23 | f18 | f20 | f17 | f16 | 0.01 | 0.9485 |
+| Idle | — | OK | f12 | f12 | f11 | f12 | 0.50 | 0.9497 |
+| O2 hindsight (target 0.950) | — | OK | OK | OK | OK | OK | 0.46 | 0.9500 |
+| Reserve-only 10% | 0.005 | OK | f16 | f18 | f15 | f15 | 0.19 | 0.9487 |
+| Reserve-only 20% | 0.005 | OK | f14 | f17 | f14 | f13 | 0.29 | 0.9488 |
+| Reserve-only 30% | 0.005 | OK | f13 | f15 | f12 | f12 | 0.38 | 0.9491 |
+| Shield-RK 0% (no reserve) | 0.005 | OK | OK | OK | OK | OK | 0.55 | 0.9524 |
+| Shield-RK 10/20/30% | 0.005 | OK | OK | OK | OK | OK | 0.58 / 0.62 / 0.67 | 0.9512–0.9524 |
+| Shield-RK 0% | **0** | f23 | f18 | f20 | f17 | f16 | 0.01 | 0.9485 |
+| Shield-RK 10% | **0** | OK | f16 | f19 | f16 | f15 | 0.19 | 0.9486 |
+
+**What this adds:**
+1. **Energy, not power [measured].** No step anywhere was power-limited; all 10 PPO failures (5 policies × 2 extensions) are energy-limited. PPO discharges 55–62 MWh; O2 needs 0–4.5 MWh.
+2. **Why a bigger reserve hurts [measured].** Reserve-only fails 2–3 steps earlier for each extra 10%, with charge still in the battery. This is the mechanism behind her search result (failures found in 0/28/80% of runs at 10/20/30% reserve).
+3. **The 5 mV margin is necessary [measured].** At margin 0 the rationing rule never fires (Shield-RK 0% = PPO exactly; Shield-RK 10% ≈ reserve-only 10%), because the one-step forecast is optimistic. It supports her `shield_margin = 0.005`.
+4. **Hindsight bounds [measured].** O1: a constant 2–8 MW from any start up to step 10 survives all 5 policies' surges; 10–16 MW survives only if it starts later; 18–20 MW always runs out.
+5. **The shield survives a surge that never ends [measured].** `final.py` only continues with nominal errors.
+6. **No reserve is enough [measured].** MCTS at 30k against Shield-RK 0%: **0/25 runs found a failure** (0 failed rollouts), the same as her 10% reserve. Her 20% and 30% reserves let MCTS find failures (7/25 and 20/25). Shield forecasts made each search use about 91k power flows for 30k transitions.
+7. **New: PPO can fail where idle survives [measured].** On `synthetic_17`'s failure, idle and every reserve-only variant survive while PPO fails at step 23. For the retrained policies, "the disturbance alone causes the failure" holds for 4 of 5, not 5 of 5.
+
+8. **No reserve is also free [measured].** Cost from `final.py`'s `cost_one` (362 held-out 2019 days, 06:00–14:00, mean of 5 policies), in `cost_reserve0.jsonl`; other rows are from `results/final/cost.jsonl`:
+
+| Regime | Shield | Cost/window | Net of stored energy | End SoC | Failed 2019 days (all 5 policies) | Shield acts |
+|---|---|---|---|---|---|---|
+| synthetic | none | $4,142 | $4,525 | 0.40 | 2 | 0% |
+| synthetic | **Shield-RK 0%** | **$4,141** | **$4,524** | 0.40 | **0** | 17% |
+| synthetic | Shield-RK 10% | $5,178 | $5,178 | 0.50 | 0 | 23% |
+| synthetic | Shield-RK 20% | $6,238 | $5,848 | 0.60 | 0 | 28% |
+| synthetic | Shield-RK 30% | $7,308 | $6,524 | 0.70 | 0 | 34% |
+| empirical | none | $3,542 | $4,017 | 0.38 | 0 | 0% |
+| empirical | **Shield-RK 0%** | **$3,542** | **$4,017** | 0.38 | 0 | 13% |
+| empirical | Shield-RK 10% | $4,409 | $4,473 | 0.48 | 0 | 19% |
+
+Sampled failure rate is 0.000 for every row (200 windows per policy). So Shield-RK 0% matches 10% on safety in every test run (replays, 30k MCTS, the 2019 days) and costs nothing, while 10% costs 25% more ($1,036 per window). **Recommend Shield-RK 0% as the main shield for the report** [inference from these measurements; one search config and one window].
+
+**Data check.** `data/opsd_residuals.npz` was rebuilt with `grid_ast/calibrate.py` (OPSD 2020-10-06 CSV, SHA-256 verified; config and report written to scratch so `configs/empirical_opsd.json` is untouched). The refitted model is identical to the committed one, and `cost_one("synthetic_7", "reserve10")` reproduces her row (cost equal to ~10⁻¹²).
+
+#### 1b results (2026-12-04, v2 policies, superseded)
+Kept for the record. These used the v2 policies and `results/v2`, both deleted on `znk-project`. Outputs were in `results/v3/tier1b/` (now only in a local scratch backup):
+- `summary.csv`, `o1_grid.csv`, `attribution.json`, `traces/*.json`
+- figures: `seed17_surge_t0.950.png`, `seed17_surge_t0.955.png`, `o1_seed17_surge.png`
+
+The runner checks first that PPO reproduces each committed failure exactly. Runtime was about 4 minutes.
+
+**Extended sequence log p [measured]** (`sequence_log_p` in `summary.csv`):
+
+| Seed | Committed failure prefix | E-calm (to step 32) | E-surge (to step 32) |
+|---|---|---|---|
+| 7 | −42.94 (17 steps) | −49.6 | −80.8 |
+| 17 | −42.94 (17) | −49.6 | −80.8 |
+| 27 | −53.04 (21) | −57.9 | −80.8 |
+| 37 | −47.99 (19) | −53.8 | −80.8 |
+| 47 | −43.38 (18) | −49.6 | −78.7 |
+
+E-surge is about 30 log-units (about 10¹³ times) less likely than E-calm. Each extra surge step costs log 0.08 ≈ −2.53, while a calm step costs log 0.64 ≈ −0.45.
+
+**Replay outcomes, all [measured].** Each cell gives the step at which the controller fails (fN), or OK if it survives all 32 steps. Both extensions were run and are stored separately. Every controller's outcome is the same under E-surge and E-calm, so one table covers both.
+
+| Controller | Target | Seed 7 | 17 | 27 | 37 | 47 |
+|---|---|---|---|---|---|---|
+| Rule (U) | — | f7 | f7 | f7 | f7 | f7 |
+| Idle (I) | — | f9 | f9 | f9 | f9 | f12 |
+| PPO (P) | — | f17 | f17 | f21 | f19 | f18 |
+| P + reserve 0.10 | — | f15 | f15 | f19 | f17 | f17 |
+| P + reserve 0.20 | — | f13 | f14 | f17 | f15 | f15 |
+| P + reserve 0.30 | — | f12 | f12 | f16 | f13 | f13 |
+| K1, P+K1, P+R+K1 (expected-error forecast) | 0.950 | same as I / P / P+R: **never triggers** | | | | |
+| K1 (real-time rationing, idle base) | 0.955 | OK | OK | OK | OK | OK |
+| P+K1 (PPO + rationing cap) | 0.955 | OK | OK | OK | OK | OK |
+| P+R(0.10/0.20/0.30)+K1 | 0.955 | OK | OK | OK | OK | OK |
+| K2 (pessimistic forecast) | 0.950 and 0.955 | OK | OK | OK | OK | OK |
+| O2 (hindsight minimal) | 0.950 and 0.955 | OK | OK | OK | OK | OK |
+
+**Survivors under E-surge, all 5 seeds [measured].** Mean over seeds; lowest voltage is the minimum over seeds.
+
+| Controller | Lowest voltage | End SoC | MWh discharged | Discharge level |
+|---|---|---|---|---|
+| O2 @0.950 | 0.9500 | 0.44 | 5.2 | 1–2 MW (−0.05 to −0.10) |
+| O2 @0.955 | 0.9550 | 0.15 | 31.4 | up to about 6 MW |
+| K2 @0.950 | 0.9502 | 0.42 | 6.9 | |
+| K2 @0.955 | **0.9552** | 0.14 | 32.7 | |
+| K1 @0.955 | 0.9511 | 0.30 | 18.4 | 3–6 MW (−0.15 to −0.30) |
+| P+K1 @0.955 | 0.9514 | 0.64 | 32.3 | PPO's own actions until rationing starts at step 8 |
+
+PPO, by contrast, discharges 58.9 MWh and fails with an empty battery.
+
+**G1. Feasible? Yes, by a wide margin [measured].**
+- Both hindsight controllers survive every seed under both extensions.
+- O1: a constant **2 MW** discharge from any start up to step 8 survives every seed. For seed 17 under E-surge, every constant level from 2 to 8 MW survives; 10–14 MW survives only if it starts later; 16 MW or more always runs out (see the heatmap).
+- After about step 23, base load drops and solar comes in. The voltage then recovers to about 0.985 on its own.
+
+**G2. Power or energy? Energy [measured].**
+- 0 power-limited steps for every controller: full 20 MW with a full battery would always hold 0.95.
+- All 5 PPO failures are energy-limited: battery at 0%, and full power would have held.
+- The reserve variants fail with charge still in the battery, held back by the reserve.
+
+**G3. Real-time rule? Yes, but only with a margin or a pessimistic forecast [measured].**
+- With the expected-error forecast and target 0.950, the rule never fires. The forecast is 2–3 mV optimistic, so the idle forecast stays above 0.950 until the step that actually fails, which repeats 1a's finding.
+- At target 0.955, every real-time variant survives, but the margin is thin: the lowest voltage is 0.9511–0.9514. At step 23 of seed 17, K1 stops discharging one step too early and the voltage dips to 0.951.
+- The pessimistic forecast (K2) survives at both targets, with a lowest voltage of 0.9552 at the 0.955 target.
+
+**G4. Cost? Not answerable from replays [measured].**
+- Failing controllers stop at the failure step, so their window costs (for example PPO about $9.2k, idle about $4.2k) cover fewer steps and can't be compared.
+- Survivors cost $14.6k–17.4k over 32 steps of +88% load, mostly from imports.
+- Cost of safety has to be measured on normal days and historical days in 1d.
+
+**G5. Who causes the failure? Mostly the disturbance, and PPO is the most robust controller [measured].** MCTS and MC on the baselines, with the same budget and seed as v2 (6k steps, seed 8100, persistence 0.25):
+
+| Controller | MC failures | MCTS failures | Best log p (length) |
+|---|---|---|---|
+| Rule | 16 | 33 | **−15.6** (7 steps) |
+| Idle | 0 | 29 | **−22.7** (9 steps) |
+| PPO (5 seeds, v2/1a) | 0 | 11–23 | −42.9 to −53.0 (17–21 steps) |
+
+PPO's most likely failure is about e²⁰ ≈ 6×10⁸ times less likely than idle's, and about e²⁷ ≈ 7×10¹¹ times less likely than the rule's. MC alone finds rule failures (consistent with the rule's 6.5–10% nominal failure rate) but never PPO failures. **This answers "how does the learned controller fail": it fails only under errors far more extreme than the baselines need.**
+
+**Hypothesis check (written before running):**
+- Feasible at 0.950: ✅ confirmed.
+- Borderline at 0.955: ❌ refuted. It's comfortably feasible; the power needed was overestimated. Holding 0.950 takes 1–2 MW, not the predicted 2–5 MW, and 0.955 takes up to about 6 MW, not 7–12 MW.
+- "K1 should survive": ✅ only with target 0.955. ❌ at 0.950, because of the forecast optimism.
+- Reserve-only fails earlier: ✅ confirmed, about 2 steps earlier per 0.10 of reserve.
+
+**Caveat.** These are fixed, known sequences, so the adversary can't adapt to the rule. Under adaptive search (1d), MCTS may target the steps where the margin is only about 1 mV, such as where K1 stops discharging too early. That's the reason to prefer the pessimistic forecast or a larger margin in 1c.
+
+**→ 1c decision:**
+- **Main variant:** PPO + rationing cap (P+K1). It keeps PPO's earning behaviour when the battery isn't needed for voltage, and it ends the surge with about 64% charge.
+- **Forecast:** build it with a switch between expected and pessimistic. Run both in 1d; the pessimistic one is the safer default, given the 1 mV margins.
+- **Target:** 0.955.
+- **Reserve:** drop it from the main design. P+R+K1 behaves almost the same as P+K1, and reserve-only is harmful. Keep the reserve as an ablation only, to honour the status update's plan.
 
 ---
 
@@ -341,6 +481,20 @@ Compute isn't the bottleneck. Implementation, checking and writing are.
 ---
 
 ## Log
+
+- **2026-12-07 (1b on `znk-project`):**
+  - Switched to Zeyneb's branch (`8f2197d`: Shield-RK, retrained PPO, 1c–1e runs in `results/final/`; `results/v2` and `v3` deleted).
+  - Cut 1b down to what her runs don't show and rebuilt it on her final policies and `make_shield`. Old v2-based outputs moved to a scratch backup.
+  - Shield-RK with no reserve: 0/25 MCTS failures at 30k, same as 10%; 20% and 30% are worse. The 5 mV margin is what makes rationing fire.
+  - One retrained policy (`synthetic_17`) fails on a sequence that idle survives.
+  - Rebuilt `data/opsd_residuals.npz` from the checksum-verified OPSD CSV; it reproduces her cost rows. The no-reserve shield costs the same as no shield ($4,141 vs $4,142 synthetic) and removes the 2 failed 2019 days. Not committed.
+
+- **2026-12-04 (1b):**
+  - Added `grid_ast/preventability.py`, `tests/test_preventability.py` (9 tests; 39 total pass) and `scripts/preventability.py`. Ran it; outputs in `results/v3/tier1b/`.
+  - The failures can be prevented: 2 MW of constant discharge is enough, and they are energy-limited, not power-limited.
+  - Real-time rationing survives at a 0.955 target, but with only about 1 mV of margin. The pessimistic forecast is safer. Reserve-only makes failures happen sooner.
+  - The baselines' most likely failures are 10⁸–10¹¹ times more likely than PPO's.
+  - 1c decision recorded. Not committed.
 
 - **2026-12-04 (plan review):**
   - Checked every step against the code and the 1a outputs.
